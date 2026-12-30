@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store | Premium Fashion</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+        :root {
+            --dark: #181818;
+            --cream: #f8f5ef;
+            --gold: #b78b55;
+            --white: #ffffff;
+            --gray: #777777;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', Arial, sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        h1, h2 {
+            font-family: 'Playfair Display', Georgia, serif;
+            line-height: 1.2;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* HEADER */
+
+        .header {
+            background: linear-gradient(135deg, #faf7f1, #eee5d8);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 0;
+            gap: 25px;
+        }
+
+        .brand img {
+            width: 130px;
+        }
+
+        .navlinks {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .navlinks a {
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .navlinks a:hover {
+            color: var(--gold);
+        }
+
+        .navlinks img {
+            width: 25px;
+        }
+
+        /* HERO */
+
+        .header-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 60px;
+            padding: 70px 0 100px;
+        }
+
+        .header-info h3 {
+            color: var(--gold);
+            letter-spacing: 3px;
+            font-size: 13px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .header-info h1 {
+            font-size: clamp(38px, 5vw, 65px);
+            margin-bottom: 25px;
+        }
+
+        .header-info p {
+            color: #666;
+            font-size: 15px;
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+
+        .ctn {
+            display: inline-block;
+            background: var(--dark);
+            color: white;
+            padding: 15px 35px;
+            border: 2px solid var(--dark);
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .ctn:hover {
+            background: var(--gold);
+            border-color: var(--gold);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px #0002;
+        }
+
+        .header-img img {
+            width: 100%;
+            max-height: 550px;
+            object-fit: contain;
+        }
+
+        .line {
+            width: 65px;
+            height: 3px;
+            background: var(--gold);
+        }
+
+        /* CATEGORIES */
+
+        #categories {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            padding: 90px 0;
+        }
+
+        .category {
+            background: var(--cream);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .category:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px #0002;
+        }
+
+        .category img {
+            width: 100%;
+            height: 280px;
+            object-fit: contain;
+            transition: 0.3s;
+        }
+
+        .category:hover img {
+            transform: scale(1.05);
+        }
+
+        .category-content {
+            padding: 20px;
+        }
+
+        .category-content p {
+            color: var(--gold);
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .category-content h3 {
+            font-size: 20px;
+            margin-top: 8px;
+        }
+
+        /* PRODUCTS */
+
+        #Featured-Products {
+            padding-bottom: 100px;
+        }
+
+        .section-info {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-info h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .section-info .line {
+            margin: auto;
+        }
+
+        .Products {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .product {
+            border: 1px solid #eee;
+            border-radius: 12px;
+            overflow: hidden;
+            background: white;
+            transition: 0.3s;
+        }
+
+        .product:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px #0002;
+        }
+
+        .product > img {
+            width: 100%;
+            height: 280px;
+            object-fit: contain;
+            background: var(--cream);
+            padding: 15px;
+        }
+
+        .Products-info {
+            padding: 20px;
+        }
+
+        .Products-info p {
+            color: var(--gray);
+            font-size: 12px;
+        }
+
+        .Products-info h3 {
+            font-size: 15px;
+            margin: 10px 0;
+        }
+
+        .Products-info .stars {
+            color: #e5a83b;
+            letter-spacing: 3px;
+        }
+
+        .Products-info .price {
+            color: var(--gold);
+            font-size: 20px;
+        }
+
+        /* OFFER */
+
+        #offer {
+            background: var(--dark);
+            color: white;
+            padding: 80px 0;
+        }
+
+        #offer .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 70px;
+        }
+
+        #offer img {
+            width: 100%;
+            max-height: 500px;
+            object-fit: contain;
+        }
+
+        .offer-content .line {
+            margin-bottom: 25px;
+        }
+
+        .offer-content h1 {
+            font-size: clamp(35px, 4vw, 55px);
+            margin-bottom: 25px;
+        }
+
+        .offer-content p {
+            color: #ccc;
+            margin-bottom: 30px;
+        }
+
+        .offer-content .ctn {
+            background: var(--gold);
+            border-color: var(--gold);
+        }
+
+        .offer-content .ctn:hover {
+            background: white;
+            color: var(--dark);
+            border-color: white;
+        }
+
+        /* FEATURED BRANDS */
+
+        #Featured {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            padding: 90px 0;
+        }
+
+        #Featured img {
+            width: 100%;
+            height: 160px;
+            object-fit: contain;
+            background: #fafafa;
+            padding: 20px;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        #Featured img:hover {
+            transform: translateY(-5px);
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #111;
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        footer h2 {
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .header-content {
+                gap: 30px;
+            }
+
+            #categories {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .Products {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            #Featured {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                flex-direction: column;
+            }
+
+            .navlinks {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .header-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 40px 0 60px;
+            }
+
+            .header-info p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            #categories,
+            .Products,
+            #offer .container {
+                grid-template-columns: 1fr;
+            }
+
+            #categories {
+                padding: 60px 0;
+            }
+
+            #offer .container {
+                text-align: center;
+            }
+
+            .offer-content .line {
+                margin: 0 auto 25px;
+            }
+
+            #Featured {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container">
+
+            <nav class="navbar">
+                <div class="brand">
+                    <img src="./img/logo.png" alt="Store Logo">
+                </div>
+
+                <ul class="navlinks">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#Featured-Products">All Products</a></li>
+                    <li><a href="#categories">About Us</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                    <li>
+                        <a href="#Featured-Products">
+                            <img src="./img/cart.png" alt="Shopping Cart">
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="header-content" id="home">
+                <div class="header-info">
+                    <h3>Best Quality Products</h3>
+                    <h1>Discover Your Perfect Style</h1>
+
+                    <p>
+                        Discover timeless fashion, premium quality,
+                        and effortless elegance. Explore our 
